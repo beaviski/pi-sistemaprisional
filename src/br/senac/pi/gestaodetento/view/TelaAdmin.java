@@ -33,10 +33,10 @@ public class TelaAdmin extends javax.swing.JFrame {
         tblUsuarios = new javax.swing.JTable();
         btnRemover = new javax.swing.JButton();
         btnAdicionar = new javax.swing.JButton();
-        lblBuscar = new javax.swing.JLabel();
         txtBuscar = new javax.swing.JTextField();
         btnVoltar = new javax.swing.JButton();
         lblAdministracaoDeUsuarios = new javax.swing.JLabel();
+        btnBuscar = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Tela Admin");
@@ -63,9 +63,6 @@ public class TelaAdmin extends javax.swing.JFrame {
         btnAdicionar.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         btnAdicionar.setText("Adicionar");
 
-        lblBuscar.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
-        lblBuscar.setText("Buscar:");
-
         txtBuscar.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         txtBuscar.setToolTipText("Informe o ID ou Nome ");
 
@@ -74,6 +71,9 @@ public class TelaAdmin extends javax.swing.JFrame {
 
         lblAdministracaoDeUsuarios.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         lblAdministracaoDeUsuarios.setText("Administração De Usuarios");
+
+        btnBuscar.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        btnBuscar.setText("Buscar");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -92,8 +92,8 @@ public class TelaAdmin extends javax.swing.JFrame {
                                 .addGap(26, 26, 26)
                                 .addComponent(btnAdicionar))
                             .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addComponent(lblBuscar)
-                                .addGap(18, 18, 18)
+                                .addComponent(btnBuscar)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                 .addComponent(txtBuscar))))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(172, 172, 172)
@@ -108,7 +108,7 @@ public class TelaAdmin extends javax.swing.JFrame {
                 .addGap(26, 26, 26)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(txtBuscar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lblBuscar))
+                    .addComponent(btnBuscar))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 305, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(26, 26, 26)
@@ -160,12 +160,12 @@ public class TelaAdmin extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAdicionar;
+    private javax.swing.JButton btnBuscar;
     private javax.swing.JButton btnRemover;
     private javax.swing.JButton btnVoltar;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JLabel lblAdministracaoDeUsuarios;
-    private javax.swing.JLabel lblBuscar;
     private javax.swing.JTable tblUsuarios;
     private javax.swing.JTextField txtBuscar;
     // End of variables declaration//GEN-END:variables
