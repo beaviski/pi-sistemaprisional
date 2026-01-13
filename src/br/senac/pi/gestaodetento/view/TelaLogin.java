@@ -28,21 +28,109 @@ public class TelaLogin extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        jPanel1 = new javax.swing.JPanel();
+        lblDepartamentoPolicia = new javax.swing.JLabel();
+        lblUsuario = new javax.swing.JLabel();
+        txtUsuario = new javax.swing.JTextField();
+        lblSenha = new javax.swing.JLabel();
+        btnEntrar = new javax.swing.JButton();
+        btnSair = new javax.swing.JButton();
+        txtSenha = new javax.swing.JPasswordField();
+        lblImagem = new javax.swing.JLabel();
+
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        setTitle("Tela Login");
+
+        jPanel1.setBackground(new java.awt.Color(0, 0, 102));
+        jPanel1.setForeground(new java.awt.Color(0, 0, 51));
+        jPanel1.setLayout(null);
+
+        lblDepartamentoPolicia.setBackground(new java.awt.Color(0, 0, 51));
+        lblDepartamentoPolicia.setFont(new java.awt.Font("Arial Black", 1, 28)); // NOI18N
+        lblDepartamentoPolicia.setForeground(new java.awt.Color(255, 255, 255));
+        lblDepartamentoPolicia.setText("DEPARTAMENTO DE POLICIA");
+        jPanel1.add(lblDepartamentoPolicia);
+        lblDepartamentoPolicia.setBounds(10, 30, 480, 43);
+
+        lblUsuario.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
+        lblUsuario.setForeground(new java.awt.Color(255, 255, 255));
+        lblUsuario.setText("Usuario:");
+        lblUsuario.setToolTipText("Informe seu nome");
+        jPanel1.add(lblUsuario);
+        lblUsuario.setBounds(6, 136, 80, 22);
+
+        txtUsuario.setBackground(new java.awt.Color(0, 0, 51));
+        txtUsuario.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
+        txtUsuario.setForeground(new java.awt.Color(255, 255, 255));
+        txtUsuario.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        jPanel1.add(txtUsuario);
+        txtUsuario.setBounds(85, 137, 390, 28);
+
+        lblSenha.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
+        lblSenha.setForeground(new java.awt.Color(255, 255, 255));
+        lblSenha.setText("Senha:");
+        lblSenha.setToolTipText("Informe sua senha");
+        jPanel1.add(lblSenha);
+        lblSenha.setBounds(6, 230, 62, 22);
+
+        btnEntrar.setBackground(new java.awt.Color(0, 0, 51));
+        btnEntrar.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
+        btnEntrar.setText("Entrar");
+        btnEntrar.setToolTipText("");
+        btnEntrar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnEntrarActionPerformed(evt);
+            }
+        });
+        jPanel1.add(btnEntrar);
+        btnEntrar.setBounds(306, 324, 100, 33);
+
+        btnSair.setBackground(new java.awt.Color(0, 0, 51));
+        btnSair.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
+        btnSair.setText("Sair");
+        btnSair.setToolTipText("Sair do sistema");
+        btnSair.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnSairActionPerformed(evt);
+            }
+        });
+        jPanel1.add(btnSair);
+        btnSair.setBounds(81, 324, 100, 33);
+
+        txtSenha.setBackground(new java.awt.Color(0, 0, 51));
+        txtSenha.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
+        txtSenha.setForeground(new java.awt.Color(255, 255, 255));
+        txtSenha.setText("jPasswordField1");
+        txtSenha.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        jPanel1.add(txtSenha);
+        txtSenha.setBounds(80, 226, 390, 30);
+
+        lblImagem.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagens/714be8f2c19a6a1744b3e86ded1a3cda.jpg"))); // NOI18N
+        lblImagem.setMinimumSize(new java.awt.Dimension(500, 334));
+        jPanel1.add(lblImagem);
+        lblImagem.setBounds(0, -10, 710, 390);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, 489, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, 382, Short.MAX_VALUE)
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnEntrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEntrarActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnEntrarActionPerformed
+
+    private void btnSairActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSairActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnSairActionPerformed
 
     /**
      * @param args the command line arguments
@@ -55,7 +143,7 @@ public class TelaLogin extends javax.swing.JFrame {
          */
         try {
             for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
+                if ("Windows".equals(info.getName())) {
                     javax.swing.UIManager.setLookAndFeel(info.getClassName());
                     break;
                 }
@@ -70,5 +158,14 @@ public class TelaLogin extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnEntrar;
+    private javax.swing.JButton btnSair;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JLabel lblDepartamentoPolicia;
+    private javax.swing.JLabel lblImagem;
+    private javax.swing.JLabel lblSenha;
+    private javax.swing.JLabel lblUsuario;
+    private javax.swing.JPasswordField txtSenha;
+    private javax.swing.JTextField txtUsuario;
     // End of variables declaration//GEN-END:variables
 }
