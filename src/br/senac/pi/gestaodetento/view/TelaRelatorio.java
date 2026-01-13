@@ -40,11 +40,12 @@ public class TelaRelatorio extends javax.swing.JFrame {
         txtRelatorio = new javax.swing.JTextArea();
         jScrollPane1 = new javax.swing.JScrollPane();
         lblData = new javax.swing.JLabel();
-        CadastrarRelatorio = new javax.swing.JButton();
+        btnCadastrarRelatorio = new javax.swing.JButton();
         btnExcluirRelatorio = new javax.swing.JButton();
         btnVoltar = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setTitle("Tela Relatórios");
 
         lblRelatorios.setFont(new java.awt.Font("Arial", 1, 24)); // NOI18N
         lblRelatorios.setText("RELATÓRIOS");
@@ -124,11 +125,11 @@ public class TelaRelatorio extends javax.swing.JFrame {
         lblData.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         lblData.setText("Data: --/--/----");
 
-        CadastrarRelatorio.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
-        CadastrarRelatorio.setText("Cadastrar Relatório");
-        CadastrarRelatorio.addActionListener(new java.awt.event.ActionListener() {
+        btnCadastrarRelatorio.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        btnCadastrarRelatorio.setText("Cadastrar Relatório");
+        btnCadastrarRelatorio.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                CadastrarRelatorioActionPerformed(evt);
+                btnCadastrarRelatorioActionPerformed(evt);
             }
         });
 
@@ -180,7 +181,7 @@ public class TelaRelatorio extends javax.swing.JFrame {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(btnExcluirRelatorio)
                         .addGap(269, 269, 269)
-                        .addComponent(CadastrarRelatorio)
+                        .addComponent(btnCadastrarRelatorio)
                         .addGap(21, 21, 21))))
         );
         jPanel1Layout.setVerticalGroup(
@@ -203,7 +204,7 @@ public class TelaRelatorio extends javax.swing.JFrame {
                         .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(CadastrarRelatorio)
+                    .addComponent(btnCadastrarRelatorio)
                     .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                         .addComponent(btnExcluirRelatorio)
                         .addComponent(btnVoltar)))
@@ -230,9 +231,9 @@ public class TelaRelatorio extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_txtBuscarActionPerformed
 
-    private void CadastrarRelatorioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CadastrarRelatorioActionPerformed
+    private void btnCadastrarRelatorioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCadastrarRelatorioActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_CadastrarRelatorioActionPerformed
+    }//GEN-LAST:event_btnCadastrarRelatorioActionPerformed
 
     private void btnExcluirRelatorioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnExcluirRelatorioActionPerformed
         // TODO add your handling code here:
@@ -256,8 +257,9 @@ public class TelaRelatorio extends javax.swing.JFrame {
                 if ("Windows".equals(info.getName())) {
                     javax.swing.UIManager.setLookAndFeel(info.getClassName());
                     break;
+                    }  
                 }
-            lblRelatorios   } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
+              } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
             logger.log(java.util.logging.Level.SEVERE, null, ex);
         }
         //</editor-fold>
@@ -267,8 +269,8 @@ public class TelaRelatorio extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton CadastrarRelatorio;
     private javax.swing.JButton btnBuscar;
+    private javax.swing.JButton btnCadastrarRelatorio;
     private javax.swing.JButton btnExcluirRelatorio;
     private javax.swing.JButton btnVoltar;
     private javax.swing.JPanel jPanel1;

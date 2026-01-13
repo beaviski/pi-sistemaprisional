@@ -40,6 +40,7 @@ public class TelaAdmin extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Tela Admin");
+        setBackground(new java.awt.Color(0, 0, 0));
 
         jPanel1.setToolTipText("");
 
