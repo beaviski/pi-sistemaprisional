@@ -1,22 +1,23 @@
 package br.senac.pi.gestaodetento.model;
 
-import java.util.Date;
-
 public class Relatorio {
 
     private int idRelatorio;
     private String titulo;
     private String descricao;
-    private Date dataCriacao;
-    
+    private String dataCriacao;
     private Detento detento;
     
     public Relatorio(String titulo, String descricao){
         this.titulo = titulo;
         this.descricao = descricao;
-        this.dataCriacao = new Date();
+        this.dataCriacao = new String();
    
     }
+    
+    public Relatorio() {
+    }
+    
 public int getIdRelatorio() {
         return idRelatorio;
     }
@@ -33,11 +34,11 @@ public int getIdRelatorio() {
         this.titulo = titulo;
     }
 
-    public Date getDataCriacao() {
+    public String getDataCriacao() {
         return dataCriacao;
     }
 
-    public void setDataCriacao(Date dataCriacao) {
+    public void setDataCriacao(String dataCriacao) {
         this.dataCriacao = dataCriacao;
     }
 

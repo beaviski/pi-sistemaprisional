@@ -7,6 +7,9 @@ public class Detento {
     private String dataNascimento;
     private String unidadePrisional;
     
+     public Detento() {
+    }
+     
     public Detento(int id, String nome, String cpf, String dataNascimento, String unidadePrisional){
         this.id = id;
         this.nome = nome;

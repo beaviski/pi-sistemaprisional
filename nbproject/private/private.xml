@@ -7,11 +7,14 @@
             <file>file:/C:/Users/beatr/Documents/NetBeansProjects/SistemaPrisional/src/br/senac/pi/gestaodetento/view/TelaLogin.java</file>
             <file>file:/C:/Users/beatr/Documents/NetBeansProjects/SistemaPrisional/src/br/senac/pi/gestaodetento/view/TelaAdmin.java</file>
             <file>file:/C:/Users/beatr/Documents/NetBeansProjects/SistemaPrisional/src/br/senac/pi/gestaodetento/view/TelaConsulta.java</file>
-            <file>file:/C:/Users/beatr/Documents/NetBeansProjects/SistemaPrisional/src/br/senac/pi/gestaodetento/dao/DetentoDAO.java</file>
-            <file>file:/C:/Users/beatr/Documents/NetBeansProjects/SistemaPrisional/src/br/senac/pi/gestaodetento/model/Detento.java</file>
             <file>file:/C:/Users/beatr/Documents/NetBeansProjects/SistemaPrisional/src/br/senac/pi/gestaodetento/view/TelaCadastrarDetento.java</file>
+            <file>file:/C:/Users/beatr/Documents/NetBeansProjects/SistemaPrisional/src/br/senac/pi/gestaodetento/dao/DetentoDAO.java</file>
             <file>file:/C:/Users/beatr/Documents/NetBeansProjects/SistemaPrisional/src/br/senac/pi/gestaodetento/view/TelaRelatorio.java</file>
+            <file>file:/C:/Users/beatr/Documents/NetBeansProjects/SistemaPrisional/src/br/senac/pi/gestaodetento/model/Detento.java</file>
             <file>file:/C:/Users/beatr/Documents/NetBeansProjects/SistemaPrisional/src/br/senac/pi/gestaodetento/view/TelaCadastrarRelatorio.java</file>
+            <file>file:/C:/Users/beatr/Documents/NetBeansProjects/SistemaPrisional/src/br/senac/pi/gestaodetento/model/TipoPermissao.java</file>
+            <file>file:/C:/Users/beatr/Documents/NetBeansProjects/SistemaPrisional/src/br/senac/pi/gestaodetento/dao/RelatorioDAO.java</file>
+            <file>file:/C:/Users/beatr/Documents/NetBeansProjects/SistemaPrisional/src/br/senac/pi/gestaodetento/model/Relatorio.java</file>
         </group>
     </open-files>
 </project-private>

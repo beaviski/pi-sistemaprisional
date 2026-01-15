@@ -18,6 +18,7 @@ public class TelaRelatorio extends javax.swing.JFrame {
         initComponents();
         carregarTabela();
         
+        
    }
     
     
@@ -40,6 +41,7 @@ public class TelaRelatorio extends javax.swing.JFrame {
         r1.setDescricao("Relatório sobre envolvimento em roubo a banco.");
         r1.setDetento(d1);
 
+        
         Relatorio r2 = new Relatorio();
         r2.setIdRelatorio(2);
         r2.setTitulo("Tráfico de drogas");
@@ -61,10 +63,7 @@ public class TelaRelatorio extends javax.swing.JFrame {
       
      }
      
-     model.addRow(new Object[]{1, "Roubo a banco", "10/03/2026"});
-    model.addRow(new Object[]{2, "Tráfico de drogas", "22/04/2026"});
-    model.addRow(new Object[]{3, "Homicídio", "05/05/2026"});
-    model.addRow(new Object[]{4, "Furto qualificado", "18/06/2026"});
+     
     
 }    
     
