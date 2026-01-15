@@ -12,19 +12,20 @@ public class Main {
             new TelaLogin().setVisible(true);
         });
         
+      
         AutenticacaoService authService = new AutenticacaoService();
         
-        Usuario usuario = authService.autenticar("admin", "123");
+       Usuario usuario = authService.autenticar("admin", "123");
         
-        if(usuario !=null){
+        if(usuario != null){
             System.out.println("Usuário autenticado com sucesso!");
             
-            if (authService.verificarPermissao(usuario, TipoPermissao.ADMINISTRADOR)){
-                   System.out.println("Perfil: Administrador");
-                   System.out.println("Acesso liberado às funcionalidades administrativas.");
-            }
+           // if (authService.verificarPermissao(usuario, TipoPermissao.ADMINISTRADOR)){
+             //      System.out.println("Perfil: Administrador");
+               //    System.out.println("Acesso liberado às funcionalidades administrativas.");
+          //  }
         } else {
-            System.out.println("Falha na autenticação..");
+           System.out.println("Falha na autenticação..");
     }
   }    
 }

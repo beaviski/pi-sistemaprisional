@@ -4,6 +4,8 @@
  */
 package br.senac.pi.gestaodetento.view;
 
+import javax.swing.JOptionPane;
+
 /**
  *
  * @author beatr
@@ -100,7 +102,6 @@ public class TelaLogin extends javax.swing.JFrame {
         txtSenha.setBackground(new java.awt.Color(0, 0, 51));
         txtSenha.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         txtSenha.setForeground(new java.awt.Color(255, 255, 255));
-        txtSenha.setText("jPasswordField1");
         txtSenha.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
         jPanel1.add(txtSenha);
         txtSenha.setBounds(80, 226, 390, 30);
@@ -125,11 +126,32 @@ public class TelaLogin extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnEntrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEntrarActionPerformed
-        // TODO add your handling code here:
+    String usuario = txtUsuario.getText();
+    String senha = new String(txtSenha.getPassword());
+    
+        if (usuario.equals("admin") && senha.equals("123")){
+            new TelaAdmin().setVisible(true);
+            this.dispose();
+    }
+        else if (usuario.equals("agente") && senha.equals("123")){
+            new TelaConsulta().setVisible(true);
+            this.dispose();
+    }
+        else if (usuario.equals("agente investigador") && senha.equals("123")){
+            new TelaConsulta().setVisible(true);
+            this.dispose();
+    }        
+        else{
+            JOptionPane.showMessageDialog(this,
+                    "Usuario ou senha inválidos",
+                    "Erro",
+                    JOptionPane.ERROR_MESSAGE
+            );
+        }
     }//GEN-LAST:event_btnEntrarActionPerformed
 
     private void btnSairActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSairActionPerformed
-        // TODO add your handling code here:
+        System.exit(0);
     }//GEN-LAST:event_btnSairActionPerformed
 
     /**

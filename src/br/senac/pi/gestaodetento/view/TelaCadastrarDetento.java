@@ -4,6 +4,8 @@
  */
 package br.senac.pi.gestaodetento.view;
 
+import javax.swing.JOptionPane;
+
 /**
  *
  * @author beatr
@@ -84,6 +86,11 @@ public class TelaCadastrarDetento extends javax.swing.JFrame {
 
         btnCadastrar.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         btnCadastrar.setText("CADASTRAR");
+        btnCadastrar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnCadastrarActionPerformed(evt);
+            }
+        });
 
         btnVoltar.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         btnVoltar.setText("< VOLTAR");
@@ -189,8 +196,35 @@ public class TelaCadastrarDetento extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnVoltarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVoltarActionPerformed
-        // TODO add your handling code here:
+       TelaConsulta tela = new TelaConsulta();
+        tela.setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_btnVoltarActionPerformed
+
+    private void btnCadastrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCadastrarActionPerformed
+        String nome = txtNome.getText();
+        String cpf = txtCPF.getText();
+        String data = txtDataDeNascimento.getText();
+        String unidade = cbUnidadePrisional.getSelectedItem().toString();
+        
+        if (nome.isEmpty() || cpf.isEmpty() || data.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Preencha todos os campos");
+            return;
+        
+        }
+        
+        JOptionPane.showMessageDialog(this,
+                "Detento cadastrado com sucesso! \n\n"
+        + "Nome: " + nome + "\nCPF: " + cpf,
+        "Sucesso",            
+        JOptionPane.INFORMATION_MESSAGE
+        );
+        
+        txtNome.setText("");
+        txtCPF.setText("");
+        txtDataDeNascimento.setText("");
+        
+    }//GEN-LAST:event_btnCadastrarActionPerformed
 
     /**
      * @param args the command line arguments

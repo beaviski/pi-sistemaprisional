@@ -4,6 +4,11 @@
  */
 package br.senac.pi.gestaodetento.view;
 
+import br.senac.pi.gestaodetento.dao.DetentoDAO;
+import br.senac.pi.gestaodetento.model.Detento;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
+
 /**
  *
  * @author beatr
@@ -17,6 +22,7 @@ public class TelaConsulta extends javax.swing.JFrame {
      */
     public TelaConsulta() {
         initComponents();
+        carregarTabela();
     }
 
     /**
@@ -69,17 +75,37 @@ public class TelaConsulta extends javax.swing.JFrame {
         btnExcluir.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         btnExcluir.setText("Excluir");
         btnExcluir.setToolTipText("Excluir Detento");
+        btnExcluir.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnExcluirActionPerformed(evt);
+            }
+        });
 
         btnRelatorios.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         btnRelatorios.setText("Relatórios");
         btnRelatorios.setToolTipText("Verificar Relatórios (Apenas Para Investigadores)");
+        btnRelatorios.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnRelatoriosActionPerformed(evt);
+            }
+        });
 
         btnCadastrar.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         btnCadastrar.setText("Cadastrar");
         btnCadastrar.setToolTipText("Cadastrar Detento");
+        btnCadastrar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnCadastrarActionPerformed(evt);
+            }
+        });
 
         btnBuscar.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         btnBuscar.setText("Buscar");
+        btnBuscar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnBuscarActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -139,9 +165,84 @@ public class TelaConsulta extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    
+    private void carregarTabela() {
+    carregarTabela("");
+    DefaultTableModel model = (DefaultTableModel) tblDetentos.getModel();
+    model.setRowCount(0);
+
+    DetentoDAO dao = new DetentoDAO();
+
+    for (Detento d : dao.listar()) {
+        model.addRow(new Object[]{
+            d.getId(),
+            d.getNome(),
+            d.getCpf(),
+            d.getDataNascimento(),
+            d.getUnidadePrisional()
+            });
+        }
+    } 
+    private void carregarTabela(String filtro) {
+    DefaultTableModel model = (DefaultTableModel) tblDetentos.getModel();
+    model.setRowCount(0);
+
+    DetentoDAO dao = new DetentoDAO();
+
+    for (Detento d : dao.listar(filtro)) {
+        model.addRow(new Object[]{
+            d.getId(),
+            d.getNome(),
+            d.getCpf(),
+            d.getDataNascimento(),
+            d.getUnidadePrisional()
+        });
+        }
+    }
     private void txtBuscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtBuscarActionPerformed
-        // TODO add your handling code here:
+    
     }//GEN-LAST:event_txtBuscarActionPerformed
+
+    private void btnCadastrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCadastrarActionPerformed
+        TelaCadastrarDetento tela = new TelaCadastrarDetento();
+        tela.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_btnCadastrarActionPerformed
+
+    private void btnRelatoriosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRelatoriosActionPerformed
+        TelaRelatorio tela = new TelaRelatorio();
+        tela.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_btnRelatoriosActionPerformed
+
+    private void btnExcluirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnExcluirActionPerformed
+    int linha = tblDetentos.getSelectedRow();
+
+    if (linha == -1) {
+        JOptionPane.showMessageDialog(this, "Selecione um detento na tabela.");
+        return;
+    }
+
+    int confirm = JOptionPane.showConfirmDialog(this,
+            "Tem certeza que deseja excluir este detento?",
+            "Confirmação",
+            JOptionPane.YES_NO_OPTION);
+
+    if (confirm == JOptionPane.YES_OPTION) {
+        int id = Integer.parseInt(tblDetentos.getValueAt(linha, 0).toString());
+
+        DetentoDAO dao = new DetentoDAO();
+        dao.excluir(id);
+
+        carregarTabela();
+        JOptionPane.showMessageDialog(this, "Detento excluído com sucesso.");
+        }
+    }//GEN-LAST:event_btnExcluirActionPerformed
+
+    private void btnBuscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscarActionPerformed
+         String texto = txtBuscar.getText();
+        carregarTabela(texto);
+    }//GEN-LAST:event_btnBuscarActionPerformed
 
     /**
      * @param args the command line arguments

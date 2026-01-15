@@ -1,13 +1,12 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 package br.senac.pi.gestaodetento.view;
 
-/**
- *
- * @author beatr
- */
+import br.senac.pi.gestaodetento.dao.RelatorioDAO;
+import br.senac.pi.gestaodetento.model.Detento;
+import br.senac.pi.gestaodetento.model.Relatorio;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
+
+
 public class TelaRelatorio extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(TelaRelatorio.class.getName());
@@ -17,8 +16,78 @@ public class TelaRelatorio extends javax.swing.JFrame {
      */
     public TelaRelatorio() {
         initComponents();
+        carregarTabela();
+        
+   }
+    
+    
+    private void carregarTabela() {
+    DefaultTableModel model = (DefaultTableModel) tblRelatorio.getModel();
+    model.setRowCount(0); // limpa a tabela
+    
+    RelatorioDAO dao = new RelatorioDAO();
+    
+     if (dao.listar().isEmpty()) {
+         
+       Detento d1 = new Detento();
+        d1.setId(1);
+        d1.setNome("Nome Aleatório1");
+
+        Relatorio r1 = new Relatorio();
+        r1.setIdRelatorio(1);
+        r1.setTitulo("Roubo a banco");
+        r1.setDataCriacao("10/03/2026");
+        r1.setDescricao("Relatório sobre envolvimento em roubo a banco.");
+        r1.setDetento(d1);
+
+        Relatorio r2 = new Relatorio();
+        r2.setIdRelatorio(2);
+        r2.setTitulo("Tráfico de drogas");
+        r2.setDataCriacao("22/04/2026");
+        r2.setDescricao("Relatório sobre tráfico.");
+        r2.setDetento(d1);
+
+        dao.adicionar(r1);
+        dao.adicionar(r2);
     }
 
+    for (Relatorio r : dao.listar()) {
+        model.addRow(new Object[]{
+            r.getIdRelatorio(),
+            r.getDetento().getNome(), 
+            r.getTitulo(),
+            r.getDataCriacao()
+        });
+      
+     }
+     
+     model.addRow(new Object[]{1, "Roubo a banco", "10/03/2026"});
+    model.addRow(new Object[]{2, "Tráfico de drogas", "22/04/2026"});
+    model.addRow(new Object[]{3, "Homicídio", "05/05/2026"});
+    model.addRow(new Object[]{4, "Furto qualificado", "18/06/2026"});
+    
+}    
+    
+     private void mostrarRelatorioSelecionado() {
+     int linha = tblRelatorio.getSelectedRow();
+    if (linha == -1) return;
+
+    String idRelatorio = tblRelatorio.getValueAt(linha, 0).toString();
+    String detento = tblRelatorio.getValueAt(linha, 1).toString();
+    String titulo = tblRelatorio.getValueAt(linha, 2).toString();
+    String data = tblRelatorio.getValueAt(linha, 3).toString();
+
+    lblNomeRelatorio.setText("Detento: " + detento);
+    lblData.setText("Data: " + data);
+
+    txtRelatorio.setText(
+          "ID do Relatório: " + idRelatorio + "\n"
+        + "Detento: " + detento + "\n"
+        + "Título: " + titulo + "\n"
+        + "Data: " + data + "\n\n"
+        + "Descrição simulada do relatório..."
+    );
+    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -34,7 +103,7 @@ public class TelaRelatorio extends javax.swing.JFrame {
         btnBuscar = new javax.swing.JButton();
         scrollPane1 = new java.awt.ScrollPane();
         jScrollPane2 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
+        tblRelatorio = new javax.swing.JTable();
         lblNomeRelatorio = new javax.swing.JLabel();
         jPanel2 = new javax.swing.JPanel();
         txtRelatorio = new javax.swing.JTextArea();
@@ -61,30 +130,40 @@ public class TelaRelatorio extends javax.swing.JFrame {
 
         btnBuscar.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         btnBuscar.setText("Buscar");
+        btnBuscar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnBuscarActionPerformed(evt);
+            }
+        });
 
         scrollPane1.setFont(new java.awt.Font("Dialog", 0, 14)); // NOI18N
 
         jScrollPane2.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
 
-        jTable1.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+        tblRelatorio.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        tblRelatorio.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null},
-                {null, null, null},
-                {null, null, null},
-                {null, null, null},
-                {null, null, null},
-                {null, null, null},
-                {null, null, null},
-                {null, null, null},
-                {null, null, null},
-                {null, null, null}
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
             },
             new String [] {
-                "idRelatorio", "Titulo", "Data"
+                "idRelatorio", "Detento", "Titulo", "Data"
             }
         ));
-        jScrollPane2.setViewportView(jTable1);
+        tblRelatorio.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                tblRelatorioMouseClicked(evt);
+            }
+        });
+        jScrollPane2.setViewportView(tblRelatorio);
 
         scrollPane1.add(jScrollPane2);
 
@@ -123,7 +202,7 @@ public class TelaRelatorio extends javax.swing.JFrame {
 
         lblData.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         lblData.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
-        lblData.setText("Data: --/--/----");
+        lblData.setText("Data: ");
 
         btnCadastrarRelatorio.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         btnCadastrarRelatorio.setText("Cadastrar Relatório");
@@ -232,16 +311,70 @@ public class TelaRelatorio extends javax.swing.JFrame {
     }//GEN-LAST:event_txtBuscarActionPerformed
 
     private void btnCadastrarRelatorioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCadastrarRelatorioActionPerformed
-        // TODO add your handling code here:
+        TelaCadastrarRelatorio tela = new TelaCadastrarRelatorio();
+            tela.setVisible(true);
     }//GEN-LAST:event_btnCadastrarRelatorioActionPerformed
 
     private void btnExcluirRelatorioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnExcluirRelatorioActionPerformed
-        // TODO add your handling code here:
+    int linha = tblRelatorio.getSelectedRow();
+
+    if (linha == -1) {
+        JOptionPane.showMessageDialog(this, "Selecione um relatório para excluir.");
+        return;
+    }
+
+    int opcao = JOptionPane.showConfirmDialog(this,
+        "Tem certeza que deseja excluir este relatório?",
+        "Confirmar exclusão",
+        JOptionPane.YES_NO_OPTION
+    );
+
+    if (opcao == JOptionPane.YES_OPTION) {
+        DefaultTableModel model = (DefaultTableModel) tblRelatorio.getModel();
+        model.removeRow(linha);
+
+        txtRelatorio.setText("");
+        lblNomeRelatorio.setText("Relatório selecionado");
+        lblData.setText("Data:");
+
+        JOptionPane.showMessageDialog(this, "Relatório excluído com sucesso.");
+        }
     }//GEN-LAST:event_btnExcluirRelatorioActionPerformed
 
     private void btnVoltarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVoltarActionPerformed
-        // TODO add your handling code here:
+        TelaConsulta tela = new TelaConsulta();
+        tela.setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_btnVoltarActionPerformed
+
+    private void tblRelatorioMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblRelatorioMouseClicked
+       mostrarRelatorioSelecionado();
+    }//GEN-LAST:event_tblRelatorioMouseClicked
+
+    private void btnBuscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscarActionPerformed
+         String texto = txtBuscar.getText().toLowerCase();
+    DefaultTableModel model = (DefaultTableModel) tblRelatorio.getModel();
+
+    if (texto.isEmpty()) {
+        JOptionPane.showMessageDialog(this, "Digite um ID ou título para buscar.");
+        return;
+    }
+
+    for (int i = 0; i < model.getRowCount(); i++) {
+
+        String id = model.getValueAt(i, 0).toString().toLowerCase();
+        String titulo = model.getValueAt(i, 1).toString().toLowerCase();
+
+        if (id.contains(texto) || titulo.contains(texto)) {
+            tblRelatorio.setRowSelectionInterval(i, i);
+            mostrarRelatorioSelecionado();
+            return;
+        }
+    }
+
+    JOptionPane.showMessageDialog(this, "Nenhum relatório encontrado.");
+
+    }//GEN-LAST:event_btnBuscarActionPerformed
 
     /**
      * @param args the command line arguments
@@ -277,11 +410,11 @@ public class TelaRelatorio extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel2;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
-    private javax.swing.JTable jTable1;
     private javax.swing.JLabel lblData;
     private javax.swing.JLabel lblNomeRelatorio;
     private javax.swing.JLabel lblRelatorios;
     private java.awt.ScrollPane scrollPane1;
+    private javax.swing.JTable tblRelatorio;
     private javax.swing.JTextField txtBuscar;
     private javax.swing.JTextArea txtRelatorio;
     // End of variables declaration//GEN-END:variables

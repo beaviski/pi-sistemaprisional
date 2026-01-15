@@ -1,13 +1,22 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package br.senac.pi.gestaodetento.dao;
 
-/**
- *
- * @author beatr
- */
+import br.senac.pi.gestaodetento.model.*;
+import java.util.ArrayList;
+import java.util.List;
+
 public class RelatorioDAO {
-    
+
+    private static List<Relatorio> lista = new ArrayList<>();
+
+    public List<Relatorio> listar() {
+        return lista;
+    }
+
+    public void adicionar(Relatorio r) {
+        lista.add(r);
+    }
+
+    public void remover(int idRelatorio) {
+        lista.removeIf(r -> r.getIdRelatorio() == idRelatorio);
+    }
 }

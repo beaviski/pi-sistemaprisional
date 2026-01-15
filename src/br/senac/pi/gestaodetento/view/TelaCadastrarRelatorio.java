@@ -4,6 +4,8 @@
  */
 package br.senac.pi.gestaodetento.view;
 
+import javax.swing.JOptionPane;
+
 /**
  *
  * @author beatr
@@ -79,9 +81,19 @@ public class TelaCadastrarRelatorio extends javax.swing.JFrame {
 
         btnVoltar.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         btnVoltar.setText("< VOLTAR");
+        btnVoltar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnVoltarActionPerformed(evt);
+            }
+        });
 
         btnSalvar1.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         btnSalvar1.setText("SALVAR");
+        btnSalvar1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnSalvar1ActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -171,6 +183,27 @@ public class TelaCadastrarRelatorio extends javax.swing.JFrame {
     private void txtDataRelatorioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtDataRelatorioActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_txtDataRelatorioActionPerformed
+
+    private void btnVoltarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVoltarActionPerformed
+        this.dispose();
+    }//GEN-LAST:event_btnVoltarActionPerformed
+
+    private void btnSalvar1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSalvar1ActionPerformed
+    
+        String titulo = txtTitulo.getText();
+        String data = txtDataRelatorio.getText();
+        String relatorio = txtRelatorio.getText();
+        
+        if (titulo.isEmpty() || relatorio.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Preencha todos os campos!");
+            return;
+        }
+        
+        JOptionPane.showMessageDialog(this,
+                "Relatorio cadastrado com sucesso",
+                "Sucesso",
+                JOptionPane.INFORMATION_MESSAGE);
+    }//GEN-LAST:event_btnSalvar1ActionPerformed
 
     /**
      * @param args the command line arguments
