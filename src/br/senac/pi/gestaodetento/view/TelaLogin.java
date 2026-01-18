@@ -1,15 +1,10 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 package br.senac.pi.gestaodetento.view;
 
+import br.senac.pi.gestaodetento.Sessao;
+import br.senac.pi.gestaodetento.dao.UsuarioDAO;
+import br.senac.pi.gestaodetento.model.Usuario;
 import javax.swing.JOptionPane;
 
-/**
- *
- * @author beatr
- */
 public class TelaLogin extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(TelaLogin.class.getName());
@@ -65,6 +60,11 @@ public class TelaLogin extends javax.swing.JFrame {
         txtUsuario.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         txtUsuario.setForeground(new java.awt.Color(255, 255, 255));
         txtUsuario.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        txtUsuario.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtUsuarioActionPerformed(evt);
+            }
+        });
         jPanel1.add(txtUsuario);
         txtUsuario.setBounds(85, 137, 390, 28);
 
@@ -126,33 +126,43 @@ public class TelaLogin extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnEntrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEntrarActionPerformed
-    String usuario = txtUsuario.getText();
-    String senha = new String(txtSenha.getPassword());
-    
-        if (usuario.equals("admin") && senha.equals("123")){
-            new TelaAdmin().setVisible(true);
-            this.dispose();
-    }
-        else if (usuario.equals("agente") && senha.equals("123")){
-            new TelaConsulta().setVisible(true);
-            this.dispose();
-    }
-        else if (usuario.equals("agente investigador") && senha.equals("123")){
-            new TelaConsulta().setVisible(true);
-            this.dispose();
-    }        
-        else{
-            JOptionPane.showMessageDialog(this,
-                    "Usuario ou senha inválidos",
-                    "Erro",
-                    JOptionPane.ERROR_MESSAGE
-            );
+     UsuarioDAO dao = new UsuarioDAO();
+    Usuario u = dao.login(txtUsuario.getText(), txtSenha.getText());
+
+    if (u == null) {
+        JOptionPane.showMessageDialog(this, "Usuário ou senha inválidos!");
+    } else {
+
+      
+        Sessao.usuarioLogado = u;
+
+   
+        switch (u.getTipoPermissao()) {
+
+            case AGENTE:
+                new TelaConsulta().setVisible(true);
+                break;
+
+            case AGENTE_INVESTIGADOR:
+                new TelaConsulta().setVisible(true);
+                break;
+
+            case ADMINISTRADOR:
+                new TelaAdmin().setVisible(true);
+                break;
         }
+
+        this.dispose();
+    }
     }//GEN-LAST:event_btnEntrarActionPerformed
 
     private void btnSairActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSairActionPerformed
         System.exit(0);
     }//GEN-LAST:event_btnSairActionPerformed
+
+    private void txtUsuarioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtUsuarioActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtUsuarioActionPerformed
 
     /**
      * @param args the command line arguments

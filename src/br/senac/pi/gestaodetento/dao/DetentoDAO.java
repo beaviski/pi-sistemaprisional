@@ -1,66 +1,172 @@
 package br.senac.pi.gestaodetento.dao;
 
 import br.senac.pi.gestaodetento.model.Detento;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.SQLException;
+import java.sql.Date;
+import java.sql.ResultSet;
 import java.util.ArrayList;
 import java.util.List;
 
 public class DetentoDAO {
-    
-private static List<Detento> lista = new ArrayList<>();
-
-    // simula banco de dados
-    static {
-        lista.add(new Detento(1,  "Nome Aleatório1", "111.111.111-11", "1990-05-12", "Presídio Central"));
-        lista.add(new Detento(2,  "Nome Aleatório2", "222.222.222-22", "1985-03-20", "Presídio Norte"));
-        lista.add(new Detento(3, "Nome Aleatório3", "333.333.333-33", "2000-10-01", "Presídio Sul"));
-    }
 
     public List<Detento> listar() {
+        List<Detento> lista = new ArrayList<>();
+        String sql = "SELECT * FROM detento";
+
+        try (Connection con = ConexaoDAO.conectar();
+             PreparedStatement ps = con.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+
+            while (rs.next()) {
+                Detento d = new Detento();
+                d.setId(rs.getInt("id_detento"));
+                d.setNome(rs.getString("nome_detento"));
+                d.setCpf(rs.getString("cpf"));
+                d.setDataNascimento(rs.getDate("nascimento_detento").toLocalDate());
+                d.setIdPrisao(rs.getInt("id_prisao"));
+                lista.add(d);
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
         return lista;
     }
     
     public List<Detento> listar(String filtro) {
-        List<Detento> filtrados = new ArrayList<>();
 
-        for (Detento d : lista) {
-            if (String.valueOf(d.getId()).contains(filtro) ||
-                d.getNome().toLowerCase().contains(filtro.toLowerCase())) {
+    List<Detento> lista = new ArrayList<>();
 
-                filtrados.add(d);
-            }
+    String sql = "SELECT * FROM detento WHERE nome_detento LIKE ?";
+
+    try (Connection con = ConexaoDAO.conectar();
+         PreparedStatement ps = con.prepareStatement(sql)) {
+
+        ps.setString(1, "%" + filtro + "%");
+        ResultSet rs = ps.executeQuery();
+
+        while (rs.next()) {
+            Detento d = new Detento();
+            d.setId(rs.getInt("id_detento"));
+            d.setNome(rs.getString("nome_detento"));
+            d.setCpf(rs.getString("cpf"));
+            d.setDataNascimento(rs.getDate("nascimento_detento").toLocalDate());
+            d.setIdPrisao(rs.getInt("id_prisao"));
+
+            lista.add(d);
         }
-        return filtrados;   
+
+    } catch (Exception e) {
+        e.printStackTrace();
     }
+
+    return lista;
+}
 
     public List<Detento> buscarPorNome(String nome) {
-        List<Detento> resultado = new ArrayList<>();
-        for (Detento d : lista) {
-            if (d.getNome().toLowerCase().contains(nome.toLowerCase())) {
-                resultado.add(d);
+        List<Detento> lista = new ArrayList<>();
+        String sql = "SELECT * FROM detento WHERE nome_detento LIKE ?";
+
+        try (Connection con = ConexaoDAO.conectar();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setString(1, "%" + nome + "%");
+            ResultSet rs = ps.executeQuery();
+
+            while (rs.next()) {
+                Detento d = new Detento();
+                d.setId(rs.getInt("id_detento"));
+                d.setNome(rs.getString("nome_detento"));
+                d.setCpf(rs.getString("cpf"));
+                d.setDataNascimento(rs.getDate("nascimento_detento").toLocalDate());
+                d.setIdPrisao(rs.getInt("id_prisao"));
+                lista.add(d);
             }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
         }
-        return resultado;
+
+        return lista;
     }
 
-    public List<Detento> buscarPorId(int id) {
-        List<Detento> resultado = new ArrayList<>();
-        for (Detento d : lista) {
-            if (d.getId() == id) {
-                resultado.add(d);
+    public Detento buscarPorId(int id) {
+        String sql = "SELECT * FROM detento WHERE id_detento = ?";
+        Detento d = null;
+
+        try (Connection con = ConexaoDAO.conectar();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setInt(1, id);
+            ResultSet rs = ps.executeQuery();
+
+            if (rs.next()) {
+                d = new Detento();
+                d.setId(rs.getInt("id_detento"));
+                d.setNome(rs.getString("nome_detento"));
+                d.setCpf(rs.getString("cpf"));
+                d.setDataNascimento(rs.getDate("nascimento_detento").toLocalDate());
+                d.setIdPrisao(rs.getInt("id_prisao"));
             }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
         }
-        return resultado;
+
+        return d;
     }
-    
-    public void cadastrar(Detento d) {
-        lista.add(d);
+
+    public void inserir(Detento d) {
+        String sql = "INSERT INTO detento (nome_detento, cpf, nascimento_detento, id_prisao) VALUES (?, ?, ?, ?)";
+
+        try (Connection con = ConexaoDAO.conectar();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setString(1, d.getNome());
+            ps.setString(2, d.getCpf());
+            ps.setDate(3, Date.valueOf(d.getDataNascimento()));
+            ps.setInt(4, d.getIdPrisao());
+
+            ps.executeUpdate();
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
     }
-    
+
     public void excluir(int id) {
-        lista.removeIf(d -> d.getId() == id);
+        String sql = "DELETE FROM detento WHERE id_detento = ?";
+
+        try (Connection con = ConexaoDAO.conectar();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setInt(1, id);
+            ps.executeUpdate();
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
     }
 
-    public void salvar(Detento d) {
-        lista.add(d);
+    public void atualizar(Detento d) {
+        String sql = "UPDATE detento SET nome_detento=?, cpf=?, nascimento_detento=?, id_prisao=? WHERE id_detento=?";
+
+        try (Connection con = ConexaoDAO.conectar();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setString(1, d.getNome());
+            ps.setString(2, d.getCpf());
+            ps.setDate(3, Date.valueOf(d.getDataNascimento()));
+            ps.setInt(4, d.getIdPrisao());
+            ps.setInt(5, d.getId());
+
+            ps.executeUpdate();
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
     }
 }

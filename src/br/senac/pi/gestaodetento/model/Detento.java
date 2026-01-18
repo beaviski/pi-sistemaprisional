@@ -1,16 +1,19 @@
 package br.senac.pi.gestaodetento.model;
 
+import java.time.LocalDate;
+
 public class Detento {
     private int id;
     private String nome;
     private String cpf;
-    private String dataNascimento;
+    private LocalDate dataNascimento;
     private String unidadePrisional;
+    private int idPrisao;
     
      public Detento() {
     }
      
-    public Detento(int id, String nome, String cpf, String dataNascimento, String unidadePrisional){
+    public Detento(int id, String nome, String cpf, LocalDate dataNascimento, String unidadePrisional){
         this.id = id;
         this.nome = nome;
         this.cpf = cpf;
@@ -42,10 +45,10 @@ public class Detento {
     public void setCpf(String cpf){
         this.cpf = cpf;
     }
-    public String getDataNascimento(){
+    public LocalDate getDataNascimento(){
          return dataNascimento;
     }
-    public void setDataNascimento(String dataNascimento){
+    public void setDataNascimento(LocalDate dataNascimento){
         this.dataNascimento = dataNascimento;
     } 
     public String getUnidadePrisional(){
@@ -53,5 +56,11 @@ public class Detento {
     }
     public void setUnidadePrisional(String UnidadePrisional){
         this.unidadePrisional = unidadePrisional;
+    }
+    public int getIdPrisao() {
+        return idPrisao;
+}
+    public void setIdPrisao(int idPrisao) {
+        this.idPrisao = idPrisao;
     }
 }
