@@ -4,6 +4,12 @@
  */
 package br.senac.pi.gestaodetento.view;
 
+import br.senac.pi.gestaodetento.dao.UsuarioDAO;
+import br.senac.pi.gestaodetento.model.Usuario;
+import java.util.List;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
+
 /**
  *
  * @author beatr
@@ -17,6 +23,7 @@ public class TelaAdmin extends javax.swing.JFrame {
      */
     public TelaAdmin() {
         initComponents();
+        carregarUsuarios();
     }
 
     /**
@@ -59,6 +66,11 @@ public class TelaAdmin extends javax.swing.JFrame {
 
         btnRemover.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         btnRemover.setText("Remover");
+        btnRemover.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnRemoverActionPerformed(evt);
+            }
+        });
 
         txtBuscar.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         txtBuscar.setToolTipText("Informe o ID ou Nome ");
@@ -76,6 +88,11 @@ public class TelaAdmin extends javax.swing.JFrame {
 
         btnBuscar.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         btnBuscar.setText("Buscar");
+        btnBuscar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnBuscarActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -131,10 +148,84 @@ public class TelaAdmin extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+    
+    private void carregarUsuarios() {
+    UsuarioDAO dao = new UsuarioDAO();
+    List<Usuario> lista = dao.listarUsuarios();
 
+    DefaultTableModel modelo = (DefaultTableModel) tblUsuarios.getModel();
+    modelo.setRowCount(0); // limpa a tabela
+
+    for (Usuario u : lista) {
+        modelo.addRow(new Object[]{
+            u.getIdUsuario(),
+            u.getTipoPermissao(),
+            u.getLogin(),
+            "******" // nunca mostrar senha real
+        });
+    }
+}
     private void btnVoltarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVoltarActionPerformed
         this.dispose();
     }//GEN-LAST:event_btnVoltarActionPerformed
+
+    private void btnRemoverActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRemoverActionPerformed
+     int linha = tblUsuarios.getSelectedRow();
+
+    if (linha == -1) {
+        JOptionPane.showMessageDialog(this,
+            "Selecione um usuário para remover.");
+        return;
+    }
+
+    int confirm = JOptionPane.showConfirmDialog(
+        this,
+        "Deseja realmente remover este usuário?",
+        "Confirmação",
+        JOptionPane.YES_NO_OPTION
+    );
+
+    if (confirm != JOptionPane.YES_OPTION) return;
+
+    int idUsuario = Integer.parseInt(
+        tblUsuarios.getValueAt(linha, 0).toString()
+    );
+
+    UsuarioDAO dao = new UsuarioDAO();
+
+    if (dao.removerUsuario(idUsuario)) {
+        JOptionPane.showMessageDialog(this, "Usuário removido com sucesso!");
+        carregarUsuarios(); // método que você já tem
+    } else {
+        JOptionPane.showMessageDialog(this, "Erro ao remover usuário.");
+    
+        }  
+    }//GEN-LAST:event_btnRemoverActionPerformed
+
+    private void btnBuscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscarActionPerformed
+       String nome = txtBuscar.getText().trim();
+
+    UsuarioDAO dao = new UsuarioDAO();
+    List<Usuario> lista;
+
+    if (nome.isEmpty()) {
+        lista = dao.listarUsuarios();
+    } else {
+        lista = dao.buscarPorNome(nome);
+    }
+
+    DefaultTableModel model = (DefaultTableModel) tblUsuarios.getModel();
+    model.setRowCount(0);
+
+    for (Usuario u : lista) {
+        model.addRow(new Object[]{
+            u.getIdUsuario(),
+            u.getTipoPermissao(),
+            u.getLogin(),
+            "******"
+        });
+        }
+    }//GEN-LAST:event_btnBuscarActionPerformed
 
     /**
      * @param args the command line arguments

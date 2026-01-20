@@ -1,25 +1,34 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 package br.senac.pi.gestaodetento.view;
 
+import br.senac.pi.gestaodetento.dao.DetentoDAO;
+import br.senac.pi.gestaodetento.dao.RelatorioDAO;
+import br.senac.pi.gestaodetento.model.Detento;
+import br.senac.pi.gestaodetento.model.Relatorio;
+import java.time.LocalDate;
+import java.util.List;
 import javax.swing.JOptionPane;
 
-/**
- *
- * @author beatr
- */
+
+
 public class TelaCadastrarRelatorio extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(TelaCadastrarRelatorio.class.getName());
-
-    /**
-     * Creates new form TelaCadastrarRelatorio
-     */
+    
     public TelaCadastrarRelatorio() {
         initComponents();
+        carregarDetentos();
+        
     }
+    
+  private TelaRelatorio telaRelatorio;
+
+    public TelaCadastrarRelatorio(TelaRelatorio telaRelatorio) {
+        initComponents();
+        carregarDetentos();
+    this.telaRelatorio = telaRelatorio;
+}
+    
+
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -51,7 +60,6 @@ public class TelaCadastrarRelatorio extends javax.swing.JFrame {
         lblSelecionarDetento.setText("Selecionar Detento:");
 
         cbDetento.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
-        cbDetento.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
         lblTitulo.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         lblTitulo.setText("Titulo:");
@@ -179,6 +187,18 @@ public class TelaCadastrarRelatorio extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+    
+    private void carregarDetentos() {
+
+    DetentoDAO dao = new DetentoDAO();
+    List<Detento> lista = dao.listarTodos();
+
+    cbDetento.removeAllItems();
+
+    for (Detento d : lista) {
+        cbDetento.addItem(d);
+    }
+}
 
     private void txtDataRelatorioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtDataRelatorioActionPerformed
         // TODO add your handling code here:
@@ -189,20 +209,30 @@ public class TelaCadastrarRelatorio extends javax.swing.JFrame {
     }//GEN-LAST:event_btnVoltarActionPerformed
 
     private void btnSalvar1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSalvar1ActionPerformed
-    
-        String titulo = txtTitulo.getText();
-        String data = txtDataRelatorio.getText();
-        String relatorio = txtRelatorio.getText();
-        
-        if (titulo.isEmpty() || relatorio.isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Preencha todos os campos!");
-            return;
-        }
-        
-        JOptionPane.showMessageDialog(this,
-                "Relatorio cadastrado com sucesso",
-                "Sucesso",
-                JOptionPane.INFORMATION_MESSAGE);
+     Detento detento =
+            (Detento) cbDetento.getSelectedItem();
+
+    String titulo = txtTitulo.getText();
+    String descricao = txtRelatorio.getText();
+    LocalDate data = LocalDate.now(); // ou do campo de data
+
+    if (detento == null || titulo.isEmpty() || descricao.isEmpty()) {
+        JOptionPane.showMessageDialog(this, "Preencha todos os campos!");
+        return;
+    }
+
+    Relatorio r = new Relatorio();
+    r.setDetento(detento);
+    r.setTitulo(titulo);
+    r.setDescricao(descricao);
+    r.setData(data);
+
+    RelatorioDAO dao = new RelatorioDAO();
+   dao.salvar(r);
+
+    JOptionPane.showMessageDialog(this, "Relatório salvo com sucesso!");
+    telaRelatorio.carregarTabela();
+        this.dispose();
     }//GEN-LAST:event_btnSalvar1ActionPerformed
 
     /**
@@ -233,7 +263,7 @@ public class TelaCadastrarRelatorio extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnSalvar1;
     private javax.swing.JButton btnVoltar;
-    private javax.swing.JComboBox<String> cbDetento;
+    private javax.swing.JComboBox<Detento> cbDetento;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JLabel lblCadastrarRelatorio;

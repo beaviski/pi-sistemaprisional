@@ -1,8 +1,8 @@
 package br.senac.pi.gestaodetento.view;
 
 import br.senac.pi.gestaodetento.dao.RelatorioDAO;
-import br.senac.pi.gestaodetento.model.Detento;
 import br.senac.pi.gestaodetento.model.Relatorio;
+import java.util.List;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 
@@ -22,50 +22,21 @@ public class TelaRelatorio extends javax.swing.JFrame {
    }
     
     
-    private void carregarTabela() {
+    public void carregarTabela() {
     DefaultTableModel model = (DefaultTableModel) tblRelatorio.getModel();
-    model.setRowCount(0); // limpa a tabela
-    
+    model.setRowCount(0);
+
     RelatorioDAO dao = new RelatorioDAO();
-    
-     if (dao.listar().isEmpty()) {
-         
-       Detento d1 = new Detento();
-        d1.setId(1);
-        d1.setNome("Nome Aleatório1");
 
-        Relatorio r1 = new Relatorio();
-        r1.setIdRelatorio(1);
-        r1.setTitulo("Roubo a banco");
-        r1.setDataCriacao("10/03/2026");
-        r1.setDescricao("Relatório sobre envolvimento em roubo a banco.");
-        r1.setDetento(d1);
-
-        
-        Relatorio r2 = new Relatorio();
-        r2.setIdRelatorio(2);
-        r2.setTitulo("Tráfico de drogas");
-        r2.setDataCriacao("22/04/2026");
-        r2.setDescricao("Relatório sobre tráfico.");
-        r2.setDetento(d1);
-
-        dao.adicionar(r1);
-        dao.adicionar(r2);
-    }
-
-    for (Relatorio r : dao.listar()) {
+    for (Relatorio r : dao.listarTodos()) {
         model.addRow(new Object[]{
             r.getIdRelatorio(),
-            r.getDetento().getNome(), 
+            r.getNomeDetento(),
             r.getTitulo(),
-            r.getDataCriacao()
+            r.getData()
         });
-      
-     }
-     
-     
-    
-}    
+    }
+}
     
      private void mostrarRelatorioSelecionado() {
      int linha = tblRelatorio.getSelectedRow();
@@ -310,8 +281,7 @@ public class TelaRelatorio extends javax.swing.JFrame {
     }//GEN-LAST:event_txtBuscarActionPerformed
 
     private void btnCadastrarRelatorioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCadastrarRelatorioActionPerformed
-        TelaCadastrarRelatorio tela = new TelaCadastrarRelatorio();
-            tela.setVisible(true);
+        new TelaCadastrarRelatorio(this).setVisible(true);
     }//GEN-LAST:event_btnCadastrarRelatorioActionPerformed
 
     private void btnExcluirRelatorioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnExcluirRelatorioActionPerformed
@@ -329,8 +299,15 @@ public class TelaRelatorio extends javax.swing.JFrame {
     );
 
     if (opcao == JOptionPane.YES_OPTION) {
-        DefaultTableModel model = (DefaultTableModel) tblRelatorio.getModel();
-        model.removeRow(linha);
+
+        int idRelatorio = Integer.parseInt(
+            tblRelatorio.getValueAt(linha, 0).toString()
+        );
+
+        RelatorioDAO dao = new RelatorioDAO();
+        dao.remover(idRelatorio); 
+
+        carregarTabela(); 
 
         txtRelatorio.setText("");
         lblNomeRelatorio.setText("Relatório selecionado");
@@ -351,27 +328,29 @@ public class TelaRelatorio extends javax.swing.JFrame {
     }//GEN-LAST:event_tblRelatorioMouseClicked
 
     private void btnBuscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscarActionPerformed
-         String texto = txtBuscar.getText().toLowerCase();
-    DefaultTableModel model = (DefaultTableModel) tblRelatorio.getModel();
+    String nome = txtBuscar.getText().trim();
 
-    if (texto.isEmpty()) {
-        JOptionPane.showMessageDialog(this, "Digite um ID ou título para buscar.");
-        return;
+    RelatorioDAO dao = new RelatorioDAO();
+    List<Relatorio> lista;
+
+    if (nome.isEmpty()) {
+        lista = dao.listarTodos();
+    } else {
+        lista = dao.buscarPorNomeDetento(nome);
     }
 
-    for (int i = 0; i < model.getRowCount(); i++) {
+    DefaultTableModel model =
+        (DefaultTableModel) tblRelatorio.getModel();
+    model.setRowCount(0);
 
-        String id = model.getValueAt(i, 0).toString().toLowerCase();
-        String titulo = model.getValueAt(i, 1).toString().toLowerCase();
-
-        if (id.contains(texto) || titulo.contains(texto)) {
-            tblRelatorio.setRowSelectionInterval(i, i);
-            mostrarRelatorioSelecionado();
-            return;
-        }
+    for (Relatorio r : lista) {
+        model.addRow(new Object[]{
+            r.getIdRelatorio(),
+            r.getNomeDetento(),
+            r.getTitulo(),
+            r.getData()
+        });
     }
-
-    JOptionPane.showMessageDialog(this, "Nenhum relatório encontrado.");
 
     }//GEN-LAST:event_btnBuscarActionPerformed
 

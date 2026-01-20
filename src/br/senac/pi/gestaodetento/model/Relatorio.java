@@ -1,17 +1,20 @@
 package br.senac.pi.gestaodetento.model;
 
+import java.time.LocalDate;
+
 public class Relatorio {
 
     private int idRelatorio;
     private String titulo;
     private String descricao;
-    private String dataCriacao;
+    private LocalDate data;
     private Detento detento;
+    private String nomeDetento;
     
     public Relatorio(String titulo, String descricao){
         this.titulo = titulo;
         this.descricao = descricao;
-        this.dataCriacao = new String();
+        
    
     }
     
@@ -34,12 +37,12 @@ public int getIdRelatorio() {
         this.titulo = titulo;
     }
 
-    public String getDataCriacao() {
-        return dataCriacao;
+    public LocalDate getData() {
+        return data;
     }
 
-    public void setDataCriacao(String dataCriacao) {
-        this.dataCriacao = dataCriacao;
+    public void setData(LocalDate data) {
+        this.data = data;
     }
 
     public String getDescricao() {
@@ -54,5 +57,11 @@ public int getIdRelatorio() {
     }
     public void setDetento(Detento detento) {
         this.detento = detento;
+    }
+    public String getNomeDetento() {
+        return nomeDetento;
+}
+    public void setNomeDetento(String nomeDetento) {
+        this.nomeDetento = nomeDetento;
     }
 }

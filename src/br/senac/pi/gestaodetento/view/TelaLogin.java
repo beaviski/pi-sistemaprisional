@@ -147,7 +147,7 @@ public class TelaLogin extends javax.swing.JFrame {
                 new TelaConsulta().setVisible(true);
                 break;
 
-            case ADMINISTRADOR:
+            case ADMIN:
                 new TelaAdmin().setVisible(true);
                 break;
         }

@@ -1,15 +1,14 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 package br.senac.pi.gestaodetento.view;
 
+import br.senac.pi.gestaodetento.dao.DetentoDAO;
+import br.senac.pi.gestaodetento.dao.PrisaoDAO;
+import br.senac.pi.gestaodetento.model.Detento;
+import br.senac.pi.gestaodetento.model.Prisao;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import javax.swing.JOptionPane;
 
-/**
- *
- * @author beatr
- */
+
 public class TelaCadastrarDetento extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(TelaCadastrarDetento.class.getName());
@@ -19,6 +18,7 @@ public class TelaCadastrarDetento extends javax.swing.JFrame {
      */
     public TelaCadastrarDetento() {
         initComponents();
+        carregarPrisoes();
     }
 
     /**
@@ -79,7 +79,11 @@ public class TelaCadastrarDetento extends javax.swing.JFrame {
         lblDataDeNascimento.setText("Data De Nascimento:");
 
         cbUnidadePrisional.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
-        cbUnidadePrisional.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        cbUnidadePrisional.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cbUnidadePrisionalActionPerformed(evt);
+            }
+        });
 
         lblUnidadePrisional.setFont(new java.awt.Font("Arial", 0, 24)); // NOI18N
         lblUnidadePrisional.setText("Unidade Prisional:");
@@ -202,29 +206,54 @@ public class TelaCadastrarDetento extends javax.swing.JFrame {
     }//GEN-LAST:event_btnVoltarActionPerformed
 
     private void btnCadastrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCadastrarActionPerformed
-        String nome = txtNome.getText();
-        String cpf = txtCPF.getText();
-        String data = txtDataDeNascimento.getText();
-        String unidade = cbUnidadePrisional.getSelectedItem().toString();
         
-        if (nome.isEmpty() || cpf.isEmpty() || data.isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Preencha todos os campos");
-            return;
-        
-        }
-        
-        JOptionPane.showMessageDialog(this,
-                "Detento cadastrado com sucesso! \n\n"
-        + "Nome: " + nome + "\nCPF: " + cpf,
-        "Sucesso",            
+    Detento d = new Detento();
+    d.setNome(txtNome.getText());
+    d.setCpf(txtCPF.getText());
+
+    DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+    LocalDate data = LocalDate.parse(txtDataDeNascimento.getText(), formatter);
+    d.setDataNascimento(data);
+
+    Prisao p = (Prisao) cbUnidadePrisional.getSelectedItem();
+    d.setIdPrisao(p.getId_prisao());
+
+    try {
+        DetentoDAO dao = new DetentoDAO();
+        dao.inserir(d);
+
+        JOptionPane.showMessageDialog(
+        this,
+        "Detento cadastrado com sucesso!",
+        "Sucesso",
         JOptionPane.INFORMATION_MESSAGE
-        );
-        
-        txtNome.setText("");
-        txtCPF.setText("");
-        txtDataDeNascimento.setText("");
-        
+    );
+
+    } catch (Exception e) {
+    JOptionPane.showMessageDialog(
+        this,
+        "Erro ao cadastrar detento!",
+        "Erro",
+        JOptionPane.ERROR_MESSAGE
+    );
+}
+
     }//GEN-LAST:event_btnCadastrarActionPerformed
+
+    private void carregarPrisoes() {
+    try {
+        PrisaoDAO dao = new PrisaoDAO();
+        for (Prisao p : dao.listar()) {
+            cbUnidadePrisional.addItem(p);
+        }
+    } catch (Exception e) {
+        JOptionPane.showMessageDialog(this, "Erro ao carregar prisões");
+    }
+}
+    
+    private void cbUnidadePrisionalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cbUnidadePrisionalActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_cbUnidadePrisionalActionPerformed
 
     /**
      * @param args the command line arguments
@@ -254,7 +283,7 @@ public class TelaCadastrarDetento extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnCadastrar;
     private javax.swing.JButton btnVoltar;
-    private javax.swing.JComboBox<String> cbUnidadePrisional;
+    private javax.swing.JComboBox<Prisao> cbUnidadePrisional;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JLabel lblCPF;

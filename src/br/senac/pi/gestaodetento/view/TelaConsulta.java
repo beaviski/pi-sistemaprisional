@@ -4,8 +4,10 @@
  */
 package br.senac.pi.gestaodetento.view;
 
+import static br.senac.pi.gestaodetento.Sessao.usuarioLogado;
 import br.senac.pi.gestaodetento.dao.DetentoDAO;
 import br.senac.pi.gestaodetento.model.Detento;
+import br.senac.pi.gestaodetento.model.TipoPermissao;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 
@@ -210,8 +212,18 @@ public class TelaConsulta extends javax.swing.JFrame {
     }//GEN-LAST:event_btnCadastrarActionPerformed
 
     private void btnRelatoriosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRelatoriosActionPerformed
-        TelaRelatorio tela = new TelaRelatorio();
-        tela.setVisible(true);
+     if (usuarioLogado.getTipoPermissao() == TipoPermissao.AGENTE) {
+        JOptionPane.showMessageDialog(
+            this,
+            "Acesso negado! Apenas agente_investigador pode acessar relatórios.",
+            "Permissão negada",
+            JOptionPane.ERROR_MESSAGE
+        );
+        return;
+    }
+
+    TelaRelatorio tela = new TelaRelatorio();
+    tela.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_btnRelatoriosActionPerformed
 

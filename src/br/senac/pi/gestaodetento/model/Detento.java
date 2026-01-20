@@ -10,6 +10,7 @@ public class Detento {
     private String unidadePrisional;
     private int idPrisao;
     
+    
      public Detento() {
     }
      
@@ -54,7 +55,7 @@ public class Detento {
     public String getUnidadePrisional(){
         return unidadePrisional;
     }
-    public void setUnidadePrisional(String UnidadePrisional){
+    public void setUnidadePrisional(String unidadePrisional){
         this.unidadePrisional = unidadePrisional;
     }
     public int getIdPrisao() {
@@ -63,4 +64,9 @@ public class Detento {
     public void setIdPrisao(int idPrisao) {
         this.idPrisao = idPrisao;
     }
+    
+    @Override
+    public String toString() {
+    return nome; 
+}
 }

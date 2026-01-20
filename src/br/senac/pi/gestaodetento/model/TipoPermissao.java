@@ -1,7 +1,7 @@
 package br.senac.pi.gestaodetento.model;
 
 public enum TipoPermissao {
-    ADMINISTRADOR,
+    ADMIN,
     AGENTE_INVESTIGADOR,
     AGENTE
 }

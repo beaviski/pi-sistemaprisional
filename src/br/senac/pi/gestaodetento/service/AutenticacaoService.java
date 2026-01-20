@@ -11,7 +11,7 @@ public class AutenticacaoService {
             "Administrador",
             "admin",
             "hash_ficticio",
-            TipoPermissao.ADMINISTRADOR
+            TipoPermissao.ADMIN
             );
         }
     
