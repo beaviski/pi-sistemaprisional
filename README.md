@@ -24,8 +24,8 @@ RNF003: Deve ser realizado o backup dos dados a cada dia ou alteração.
 RNF004: O sistema deve seguir os princípios da LGPD para proteção de dados pessoais.
 
 RNF005: A interface deve ser basica e acessível em dispositivos móveis.
-----------------------------------------------------------------------------------------------------------
-7. Tecnologias Previstas
+
+. Tecnologias Previstas
 - Backend:  Java
 - Banco de Dados: MySQL
 - Segurança: criptografia AES/hash para o banco de dados sensíveis
